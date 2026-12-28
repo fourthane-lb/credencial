@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credencial de autorizaciones</title>
+<meta name="claude:search" content="Credencial digital de un trabajador que se abre al escanear el código QR de su casco. Es un carnet vertical del tamaño de una cédula, con logo naranja, foto, nombre, cargo y la lista de cursos Webcontrol y otras certificaciones con su fecha de vencimiento en verde, amarillo o rojo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e9eb,#0f1214);--card:light-dark(#fff,#1a1e21);--ink:light-dark(#16191c,#eef1f3);--mut:light-dark(#5d666d,#9aa4ab);--line:light-dark(#e3e6e8,#2b3136);--or:#fd8103;--ord:#d96c00;
+--ok:light-dark(#e3f6e7,#173a22);--okb:light-dark(#8fd19c,#2f6b3e);--okt:light-dark(#0b6a1f,#93e3a5);--wa:light-dark(#fff3cf,#3e3307);--wab:light-dark(#f0cf63,#7a6413);--wat:light-dark(#7a5a00,#ffd666);--ko:light-dark(#ffe3e6,#45161d);--kob:light-dark(#f2a3ad,#7d2a36);--kot:light-dark(#a1000d,#ff9aa5);--na:light-dark(#eef1f3,#262c31);--nab:light-dark(#d3d9dd,#3a4248);--nat:light-dark(#5d666d,#aab3b9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+main{max-width:420px;margin:0 auto;padding:16px 14px 32px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+/* Carnet vertical, formato ID-1 (54 x 85,6 mm) */
+.wrap{container-type:inline-size}
+.ci{aspect-ratio:54/85.6;width:100%;background:var(--card);border-radius:5cqw;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.22),0 1px 0 rgba(0,0,0,.05);display:flex;flex-direction:column}
+.top{background:var(--or);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:3cqw;padding:3.4cqw 5cqw;flex:none}
+.top img{height:9cqw;width:auto;display:block}
+.top span{font:600 3.3cqw/1.15 Barlow,sans-serif;text-align:right}
+.id{display:grid;grid-template-columns:27cqw minmax(0,1fr);gap:4cqw;padding:4.5cqw 5cqw 2.5cqw;flex:none;align-items:center}
+.ph{width:27cqw;height:36cqw;border-radius:3cqw;border:1cqw solid var(--or);overflow:hidden;background:light-dark(#fff1e2,#3a2a18);display:grid;place-items:center;color:var(--ord);font:700 11cqw/1 "Barlow Condensed",sans-serif}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.id h1{font:700 7.2cqw/1 "Barlow Condensed",Barlow,sans-serif;margin:0}
+.id .c{font:600 4cqw/1.2 Barlow,sans-serif;margin-top:1.4cqw}
+.id .g{font-size:3.5cqw;color:var(--mut);line-height:1.2}
+.lst{flex:1;padding:0 4.5cqw;overflow:hidden}
+.hd{font:700 3.2cqw/1 Barlow,sans-serif;color:var(--ord);margin:2.6cqw 0 1.4cqw;display:flex;align-items:center;gap:2cqw}
+.hd::after{content:"";flex:1;height:.4cqw;background:var(--line)}
+.gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2cqw}
+.ch{border-radius:1.8cqw;border:.45cqw solid;padding:1cqw 1.8cqw;display:flex;flex-direction:column;line-height:1.15}
+.ch span{font:600 3.3cqw/1.15 Barlow,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch em{font:700 3.3cqw/1.2 Barlow,sans-serif;font-style:normal}
+.ok{background:var(--ok);border-color:var(--okb);color:var(--okt)}.wa{background:var(--wa);border-color:var(--wab);color:var(--wat)}.ko{background:var(--ko);border-color:var(--kob);color:var(--kot)}.na{background:var(--na);border-color:var(--nab);color:var(--nat)}
+.lst.m .ch{flex-direction:row;justify-content:space-between;align-items:baseline;gap:1cqw;padding:.9cqw 1.4cqw}.lst.m .ch span,.lst.m .ch em{font-size:2.85cqw}.lst.m .ch em{flex:none}.lst.m .hd{margin:1.8cqw 0 1cqw}.lst.m .gr{gap:1cqw}
+.vacio{font-size:3.6cqw;color:var(--mut);padding-top:3cqw}
+.bot{flex:none;background:light-dark(#f4f5f6,#15181b);border-top:.4cqw solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:2cqw;padding:2cqw 5cqw;font:600 3cqw/1.2 Barlow,sans-serif;color:var(--mut)}
+.bot i{font-style:normal;display:inline-flex;align-items:center;gap:1.2cqw;margin-left:2.6cqw}
+.bot i::before{content:"";width:2.6cqw;height:2.6cqw;border-radius:50%;background:currentColor}
+.k1{color:var(--okt)}.k2{color:var(--wat)}.k3{color:var(--kot)}
+.leg{flex:none;background:light-dark(#fff1e2,#2e2115);border-top:.4cqw solid var(--or);padding:1.8cqw 4.5cqw 2.2cqw;font:500 2.55cqw/1.28 Barlow,sans-serif;color:var(--ink)}
+.leg b{color:var(--ord);font-weight:700}
+.nota{margin:12px 4px 0;font-size:12.5px;line-height:1.4;color:var(--mut)}
+</style>
+<div class="wrap">
+  <div class="ci">
+    <div class="top"><img src="logo.png" alt="Fourthane"><span>Credencial de autorizaciones<br>Operación Los Bronces</span></div>
+    <div class="id">
+      <div class="ph" id="ph">··</div>
+      <div><h1 id="nom">Cargando…</h1><div class="c" id="car"></div><div class="g" id="gru"></div></div>
+    </div>
+    <div class="lst" id="lst"></div>
+    <div class="bot"><span id="fecha"></span><span id="cnt"></span></div>
+    <div class="leg"><b>Ley N° 19.628 (datos personales):</b> los certificados y respaldos no se publican aquí. Solicítelos formalmente al área de Prevención de Riesgos de Fourthane, contrato Los Bronces.</div>
+  </div>
+</div>
+<p class="nota" id="nota">Fechas de vencimiento. Verde: vigente · amarillo: vence en 30 días o menos · rojo: vencido o incompleto · gris: sin registro.</p>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hoy=new Date();hoy.setHours(0,0,0,0);
+const dmy=s=>{const[a,m,d]=s.split('-');return `${d}-${m}-${a}`};
+const local=s=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const sha=t=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
+// Nombres cortos para el carnet (índice = columna del registro)
+const CORTO={0:'Persona Nueva',1:'Inducción MM LB',2:'A1 Riesgos Op.',3:'Reglas de Oro',4:'Plan Emergencias',5:'Op. Invierno',6:'Trab. en Caliente',7:'Op. de Levante',8:'Aislam. y Bloqueo',9:'Extintores',10:'Primeros Auxilios',11:'Conducción',12:'Puente Grúa',13:'Sust. Peligrosas',14:'Altura Física',16:'Esp. Confinados',18:'Soldadura',19:'Rigger Nivel C'};
+
+function estado(r,v){
+  if(v==='S'||v==='X')return{k:'sr',d:'Sin registro'};
+  if(v==='P')return{k:'ok',d:'Permanente'};
+  if(v==='')return{k:'na',d:'Sin fecha'};
+  const dias=Math.round((local(v)-hoy)/864e5);
+  if(dias<0)return{k:'ko',d:dmy(v)};
+  if(dias<=30)return{k:'wa',d:dmy(v)};
+  return{k:'ok',d:dmy(v)};
+}
+
+function aviso(t){$('nom').textContent='Credencial no disponible';$('ph').textContent='!';$('lst').innerHTML=`<div class="vacio">${esc(t)}</div>`}
+
+function mostrar(f,cursos,act){
+  document.title=f.n+' · Credencial';
+  const pal=f.n.split(' ');
+  $('ph').textContent=((pal[0]||'')[0]||'')+((pal.length>2?pal[pal.length-2]:pal[1]||'')[0]||'');
+  if(f.f){const im=new Image();im.alt='Foto de '+f.n;im.src='data:image/jpeg;base64,'+f.f;$('ph').textContent='';$('ph').append(im)}
+  $('nom').textContent=f.n;$('car').textContent=f.c||'';$('gru').textContent=f.g||'';
+  const raw=f.i.map(([i,r,v])=>({i,n:cursos[i][0],r,v,e:estado(r,v)}));
+  // Altura y Espacios Confinados: examen + curso vigentes
+  const pares=[[14,15],[16,17]];const usados=new Set();const it=[];
+  for(const x of raw){
+    const p=pares.find(q=>q.includes(x.i));
+    if(!p){it.push(x);continue}
+    if(usados.has(p[0]))continue;usados.add(p[0]);
+    const ex=raw.find(y=>y.i===p[0]),cu=raw.find(y=>y.i===p[1]);
+    const partes=[ex,cu].filter(Boolean);const k=q=>q.e.k;let e;
+    if(partes.every(q=>k(q)==='sr'))e={k:'sr',d:'Sin registro'};
+    else if(partes.some(q=>k(q)==='ko'))e={k:'ko',d:partes.find(q=>k(q)==='ko').e.d};
+    else if(partes.length<2||partes.some(q=>k(q)==='sr'))e={k:'ko',d:'Incompleto'};
+    else{const fe=partes.filter(q=>/^\d/.test(q.v)).sort((a,b)=>a.v<b.v?-1:1)[0];e=(fe||partes[0]).e}
+    it.push({i:p[0],e});
+  }
+  const wc=it.filter(x=>x.i<=8);                       // cursos Webcontrol (siempre se muestran)
+  // Certificaciones exigidas por cargo: se muestran siempre (gris «Sin registro» si faltan)
+  const norm=t=>(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const REQ=[[/soldador/,[9,14,16,18]]];
+  const req=(REQ.find(([re])=>re.test(norm(f.c)))||[0,[]])[1];
+  const ot=it.filter(x=>x.i>8&&(x.e.k!=='sr'||req.includes(x.i)));  // exigidas por cargo + otras registradas
+  // Autorizaciones internas por cargo (sin columna en el registro)
+  if(f.o){const o={i:'olfa',lbl:'Cuchillo Olfa',e:{k:'ok',d:'Aut. '+dmy(f.o)}};ot.push(o);it.push(o)}  // aprobó FLBR-OPE-INS-001
+  const ch=x=>`<div class="ch ${x.e.k==='sr'?'na':x.e.k}"><span>${esc(x.lbl||CORTO[x.i]||cursos[x.i][0])}</span><em>${esc(x.e.d)}</em></div>`;
+  $('lst').className='lst'+(wc.length+ot.length>11?' m':'');
+  $('lst').innerHTML=`<div class="hd">Webcontrol</div><div class="gr">${wc.map(ch).join('')}</div>`+
+    `<div class="hd">Otras certificaciones</div>`+(ot.length?`<div class="gr">${ot.map(ch).join('')}</div>`:`<div class="vacio" style="padding-top:0">No registra.</div>`);
+  const c=k=>it.filter(x=>x.e.k===k).length;
+  $('cnt').innerHTML=`<i class="k1">${c('ok')}</i><i class="k2">${c('wa')}</i><i class="k3">${c('ko')}</i>`;
+  $('fecha').textContent='Estado al '+hoy.toLocaleDateString('es-CL',{day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\//g,'-');
+  $('nota').textContent=`Fechas de vencimiento. Verde: vigente · amarillo: vence en 30 días o menos · rojo: vencido o incompleto · gris: sin registro. Registro de Autorizados Para Operación, actualizado al ${dmy(act)}; el estado se calcula con la fecha del dispositivo que escanea.`;
+}
+
+async function cargar(){
+  const tok=location.hash.slice(1).trim().toLowerCase();
+  if(!/^[a-z0-9]{6,20}$/.test(tok)){aviso('Escanee el código QR del casco del trabajador para ver sus autorizaciones.');return}
+  let d;
+  try{const r=await fetch('data.json',{cache:'no-store'});d=await r.json()}catch(e){aviso('No se pudo cargar la información. Revise la conexión e intente de nuevo.');return}
+  try{
+    const id=hex(await sha('id:'+tok)).slice(0,20);
+    const b64=d.fichas[id];
+    if(!b64){aviso('Este código no corresponde a una credencial vigente. Consulte a Prevención de Riesgos.');return}
+    const raw=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+    const key=await crypto.subtle.importKey('raw',await sha('clave:'+tok),'AES-GCM',false,['decrypt']);
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12));
+    mostrar(JSON.parse(new TextDecoder().decode(pt)),d.cursos,d.act);
+  }catch(e){aviso('No se pudo leer esta credencial. Consulte a Prevención de Riesgos.')}
+}
+addEventListener('hashchange',cargar);
+cargar();
+}
+</script>
+</body>
+</html>
