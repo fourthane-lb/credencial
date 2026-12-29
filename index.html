@@ -131,11 +131,16 @@ function mostrar(f,cursos,act){
 async function cargar(){
   const tok=location.hash.slice(1).trim().toLowerCase();
   if(!/^[a-z0-9]{6,20}$/.test(tok)){aviso('Escanee el código QR del casco del trabajador para ver sus autorizaciones.');return}
-  let d;
-  try{const r=await fetch('data.json',{cache:'no-store'});d=await r.json()}catch(e){aviso('No se pudo cargar la información. Revise la conexión e intente de nuevo.');return}
+  let id,d,fx;
+  try{id=hex(await sha('id:'+tok)).slice(0,20)}catch(e){aviso('No se pudo leer esta credencial. Consulte a Prevención de Riesgos.');return}
   try{
-    const id=hex(await sha('id:'+tok)).slice(0,20);
-    const b64=d.fichas[id];
+    const [rc,rf]=await Promise.all([fetch('comun.json',{cache:'no-store'}),fetch('fichas/'+id+'.json',{cache:'no-store'})]);
+    if(!rc.ok)throw new Error('comun');
+    d=await rc.json();
+    if(rf.ok){try{fx=await rf.json()}catch(e){fx=null}}
+  }catch(e){aviso('No se pudo cargar la información. Revise la conexión e intente de nuevo.');return}
+  try{
+    const b64=fx&&fx.d;
     if(!b64){aviso('Este código no corresponde a una credencial vigente. Consulte a Prevención de Riesgos.');return}
     const raw=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
     const key=await crypto.subtle.importKey('raw',await sha('clave:'+tok),'AES-GCM',false,['decrypt']);
