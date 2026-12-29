@@ -87,7 +87,7 @@ function estado(r,v){
   return{k:'ok',d:dmy(v)};
 }
 
-function aviso(t){$('nom').textContent='Credencial no disponible';$('ph').textContent='!';$('lst').innerHTML=`<div class="vacio">${esc(t)}</div>`}
+function aviso(t){document.title='Credencial de autorizaciones';$('car').textContent='';$('gru').textContent='';$('cnt').innerHTML='';$('nom').textContent='Credencial no disponible';$('ph').textContent='!';$('lst').innerHTML=`<div class="vacio">${esc(t)}</div>`}
 
 function mostrar(f,cursos,act){
   document.title=f.n+' · Credencial';
